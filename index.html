@@ -1045,6 +1045,12 @@
   $('asset-hero-art').src = passArt.src;
   $('asset-pass-art').src = passArt.src;
   document.querySelectorAll('.asset-coupon-art').forEach((art) => { art.src = couponArt.src; });
+  const initialView = new URLSearchParams(location.search).get('view');
+  if (initialView === 'renewing' || initialView === 'closed') {
+    previewPack = createPack(selectedPlan, 'monthly', '嘉里中心店', initialView === 'renewing');
+    assetBackLabel = '返回购买页';
+    setView('asset');
+  }
   renderPlan();
   notifyHost('equity-v3-ready');
 </script>
